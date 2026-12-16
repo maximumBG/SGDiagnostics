@@ -31,7 +31,25 @@ function addSparePartsLink(container) {
   else container.append(link);
 }
 
-document.querySelectorAll(".main-nav, .footer-links").forEach(addSparePartsLink);
+function addAboutLink(container) {
+  if (!container || container.querySelector('a[href="about.html"]')) return;
+
+  const link = document.createElement("a");
+  link.href = "about.html";
+  link.textContent = "За нас";
+  const faqLink = container.querySelector('a[href="faq.html"]');
+  if (faqLink) faqLink.after(link);
+  else container.append(link);
+
+  if (container.classList.contains("main-nav") && window.location.pathname.endsWith("/about.html")) {
+    link.setAttribute("aria-current", "page");
+  }
+}
+
+document.querySelectorAll(".main-nav, .footer-links").forEach((container) => {
+  addSparePartsLink(container);
+  addAboutLink(container);
+});
 
 document.querySelectorAll(".site-footer .footer-bottom").forEach((footerBottom) => {
   if (footerBottom.previousElementSibling?.classList.contains("footer-contact-options")) return;
