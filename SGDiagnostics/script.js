@@ -99,6 +99,36 @@ const bulgarianText = {
 };
 
 const englishText = {
+  "ТЕХНИЧЕСКИ ОГЛЕД · ПО ЗАЯВКА": "TECHNICAL INSPECTION · BY REQUEST",
+  "За нас": "About us",
+  "„СГ Диагностик Сървис“ ЕООД е специализирана компания за диагностика, ремонт и софтуерни решения за леки автомобили, камиони, строителна и земеделска техника.": "“SG Diagnostic Service” Ltd. is a specialised company providing diagnostics, repairs and software solutions for cars, trucks, construction and agricultural machinery.",
+  "Кои сме ние?": "Who are we?",
+  "Създадохме фирмата след повече от 15 години практически опит в сервизната дейност, натрупан в официални представителства и затвърден с множество специализирани обучения в страната и чужбина. Днес прилагаме тези високи стандарти на работа в комбинация с гъвкавост, модерна апаратура и индивидуално отношение към всяка машина.": "We founded the company after more than 15 years of practical experience in service operations, gained at official dealerships and strengthened through numerous specialist training courses in Bulgaria and abroad. Today, we apply these high work standards together with flexibility, modern equipment and an individual approach to every machine.",
+  "Какво предлагаме?": "What do we offer?",
+  "Осигуряваме цялостно обслужване както в сервизна база, така и чрез мобилен сервиз на място при клиента:": "We provide complete service both at our workshop and through a mobile service at the customer's location:",
+  "Механични ремонти и поддръжка": "Mechanical repairs and maintenance",
+  "Периодично техническо обслужване": "Periodic maintenance",
+  "Ремонт на двигатели и ходова част": "Engine and chassis repairs",
+  "Ремонт на хидравлични системи": "Hydraulic system repairs",
+  "Ремонт и обслужване на климатична техника": "Air conditioning repair and maintenance",
+  "Електроника, диагностика и софтуер": "Electronics, diagnostics and software",
+  "Компютърна диагностика, програмиране, клониране и обучение на модули": "Computer diagnostics, programming, cloning and module adaptation",
+  "Ремонт на компютри (ECU), електронни модули и електрически системи": "Repair of ECUs, electronic modules and electrical systems",
+  "Чип тунинг / ремап": "Chip tuning / remapping",
+  "Софтуерни решения за DPF, AdBlue, EGR и други системи": "Software solutions for DPF, AdBlue, EGR and other systems",
+  "Кодиране и отключване на фабрично заключени екстри": "Coding and unlocking of factory-locked features",
+  "Кодиране на автомобили към европейски стандарт и корекция на светлините": "Coding vehicles to European specifications and headlight adjustment",
+  "Актуализация (ъпдейт) на навигационни карти": "Navigation map updates",
+  "Защо да ни се доверите?": "Why trust us?",
+  "Високи стандарти: Опит от официални представителства и непрекъсната квалификация.": "High standards: Experience from official dealerships and continuous training.",
+  "Пълен цикъл услуги: Откриваме и решаваме както механични, така и сложни електронни проблеми.": "Full-service solutions: We identify and resolve both mechanical and complex electronic problems.",
+  "Бърза реакция: С мобилния ни сервиз сме насреща там, където техниката ви работи.": "Fast response: With our mobile service, we come to where your machinery is working.",
+  "Коректност: Работим с ясна оценка за състоянието на машината и точни решения.": "Integrity: We provide a clear assessment of the machine's condition and precise solutions.",
+  "Свържете се с нас": "Contact us",
+  "За записване на час, консултация или мобилно посещение ни потърсете на": "To book an appointment, consultation or mobile visit, use",
+  "контактите/адресната карта": "our contact details/location map",
+  "Оглед и диагностика преди покупка": "Pre-purchase inspection and diagnostics",
+  "Планирате покупка на автомобил или тежка техника? Извършваме предварителен технически преглед и пълна диагностика, за да направите сигурен и информиран избор без скрити дефекти.": "Planning to buy a vehicle or heavy machinery? We provide a pre-purchase technical inspection and complete diagnostics so you can make a confident, informed choice without hidden defects.",
   "Резервни части": "Spare parts",
   "Резервни части — SG Diagnostic Service Ltd": "Spare parts — SG Diagnostic Service Ltd",
   "Запитвания за резервни части за автомобили, камиони, земеделска и строителна техника. Проверка на наличност и съвместимост от SG Diagnostic Service Ltd.": "Spare parts enquiries for cars, trucks, agricultural and construction machinery. Availability and compatibility checks by SG Diagnostic Service Ltd.",
@@ -444,7 +474,22 @@ function translateTextNode(node) {
   const leading = source.match(/^\s*/)?.[0] ?? "";
   const trailing = source.match(/\s*$/)?.[0] ?? "";
   const phrase = source.slice(leading.length, source.length - trailing.length);
-  node.nodeValue = `${leading}${currentLanguage === "en" ? (englishText[phrase] ?? phrase) : (bulgarianText[phrase] ?? phrase)}${trailing}`;
+  if (currentLanguage === "bg") {
+    node.nodeValue = `${leading}${bulgarianText[phrase] ?? phrase}${trailing}`;
+    return;
+  }
+
+  let translated = englishText[phrase];
+  if (!translated) {
+    const matches = Object.keys(englishText)
+      .filter((key) => key.length > 3 && phrase.includes(key))
+      .sort((a, b) => b.length - a.length);
+    translated = phrase;
+    matches.forEach((key) => {
+      translated = translated.replaceAll(key, englishText[key]);
+    });
+  }
+  node.nodeValue = `${leading}${translated ?? phrase}${trailing}`;
 }
 
 function translateAttribute(element, attribute) {
